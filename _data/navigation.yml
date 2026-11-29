@@ -3,8 +3,8 @@ main:
   - title: "About me"
     url: "/#about-me"
     
-  - title: "Notes&Codes"
-    url: "/blog/"
+#  - title: "Notes&Codes"
+#    url: "/blog/"
   
   - title: "Photography"
     url: "https://lzhzlw.github.io/photo/"
