@@ -184,7 +184,7 @@ Institute of Geographic Sciences and Natural Resources Research, Chinese Academy
 <br>
 
 # 🏃 Outside of work
-Enjoying [strolling around](https://lzhzlw.github.io/running_page/) and [taking photos](https://lzhzlw.github.io/photo/).
+Outside of work, I like [strolling around](https://lzhzlw.github.io/running_page/) and [taking photos](https://lzhzlw.github.io/photo/).
 
 <br>
 
