@@ -50,7 +50,6 @@ Shanxi University, Taiyuan, China.<br>
 # ⚛️ Work Experience
 **Postdoc (2026/7-)** <br>
 Institute of Geographic Sciences and Natural Resources Research, Chinese Academy of Sciences, Beijing, China.<br>
-Lab: [Huang's Lab](http://www.yyhuang.cn/)
 
  <br>
 
@@ -181,6 +180,11 @@ Lab: [Huang's Lab](http://www.yyhuang.cn/)
 # 🤝 Service
 - **2024-2026**, Permafrost Young Researchers Network (PYRN), Executive Committee [[WEB]](https://pyrn.arcticportal.org/about-us/executive-committee/excom-2024-2026)
 - **2023**, Volunteer of Geographic Resources Youth Innovation Forum, Youth Innovation Promotion Association CAS
+
+<br>
+
+# 🏃 Outside of work
+Enjoying [strolling around](https://lzhzlw.github.io/running_page/) and [taking photos](https://lzhzlw.github.io/photo/).
 
 <br>
 
