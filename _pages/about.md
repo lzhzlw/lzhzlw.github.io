@@ -193,7 +193,7 @@ Outside of work, I like [strolling around](https://lzhzlw.github.io/running_page
 <p id="visitor-map-status" style="font-size: 0.85em; color: #666;">Loading visitor statistics…</p>
 <br>
 
-# 💬 Comments
+# 💬 Guestbook
 
 <div id="guestbook">
   <style>
@@ -213,15 +213,15 @@ Outside of work, I like [strolling around](https://lzhzlw.github.io/running_page
   <form method="post">
     <label for="guestbook-name">Name</label>
     <input id="guestbook-name" name="name" type="text" maxlength="80" placeholder="Your name" autocomplete="name" required>
-    <label for="guestbook-message">Comment</label>
+    <label for="guestbook-message">Message</label>
     <textarea id="guestbook-message" name="message" maxlength="1000" rows="3" placeholder="Leave a message..." required></textarea>
     <div hidden aria-hidden="true"><label for="guestbook-website">Leave empty</label><input id="guestbook-website" name="website" tabindex="-1" autocomplete="off"></div>
-    <div class="guestbook-muted">Your name and comment will be visible publicly.</div>
-    <button type="submit" class="guestbook-submit" disabled>Post comment</button>
+    <div class="guestbook-muted">Your name and message will be visible publicly.</div>
+    <button type="submit" class="guestbook-submit" disabled>Post message</button>
     <div id="guestbook-feedback" role="status" aria-live="polite"></div>
   </form>
-  <p id="guestbook-status" class="guestbook-muted" role="status">Loading comments…</p>
+  <p id="guestbook-status" class="guestbook-muted" role="status">Loading messages…</p>
   <div id="guestbook-list"></div>
 </div>
-<script defer src="/assets/js/guestbook.js?v=3"></script>
+<script defer src="/assets/js/guestbook.js?v=4"></script>
 
