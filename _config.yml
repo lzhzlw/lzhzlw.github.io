@@ -8,6 +8,8 @@
 # Site Settings
 title                    : "LIU Zhenhai"
 description              : "Postdoc"
+# Date of the most recent substantive homepage content update (not automatic statistics commits).
+last_updated             : "2026-12-02"
 repository               : "lzhzlw/lzhzlw.github.io"
 google_scholar_stats_use_cdn : false
 
