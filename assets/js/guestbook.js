@@ -13,7 +13,7 @@
     if (body !== undefined) Object.assign(opts,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(body)});
     const r = await fetch(base+path,opts);
     const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(data.error || "Request failed. Please try again later.");
+    if (!r.ok) throw new Error("HTTP " + r.status + ": " + (data.error || "Request failed."));
     return data;
   }
   function render(data) {
@@ -34,7 +34,7 @@
   form.addEventListener("submit",async e=>{
     e.preventDefault();submit.disabled=true;feedback.textContent="";
     try {
-      const result = await api("/guestbook/comment",{name:form.elements.namedItem("name").value,message:form.elements.namedItem("message").value,website:form.elements.namedItem("website").value});
+      await api("/guestbook/comment",{name:form.elements.namedItem("name").value,message:form.elements.namedItem("message").value,website:form.elements.namedItem("website").value});
       form.reset();
       feedback.textContent="Thank you! Your comment has been posted.";
       try { render(await api("/guestbook")); }
@@ -50,8 +50,9 @@
       if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/?$/i.test(c.worker_url||""))throw new Error("Service not configured");
       base=c.worker_url.replace(/\/$/,"");
       const data=await api("/guestbook");
-      if (data.mode !== "direct") throw new Error("Guestbook upgrade required");
+      if (data.mode !== "direct") throw new Error("Worker upgrade required (expected mode: direct)");
+      if (!Array.isArray(data.comments)) throw new Error("Invalid comments response");
       render(data);submit.disabled=false;
-    }catch(_){status.textContent="Comments are temporarily unavailable.";submit.disabled=true;}
+    }catch(e){status.textContent="Comments temporarily unavailable: " + (e.message || "Connection failed") + ". Refresh to retry.";submit.disabled=true;console.error("Guestbook initialization failed:",e);}
   })();
 })();
