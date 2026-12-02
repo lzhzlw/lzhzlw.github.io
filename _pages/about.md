@@ -191,20 +191,42 @@ Outside of work, I like [strolling around](https://lzhzlw.github.io/running_page
 # 🗺️ Visitor
 <div id="visitor-map" style="width: 100%; max-width: 650px; height: clamp(200px, 48vw, 320px);" role="img" aria-label="Approximate geographic distribution of page views"></div>
 <p id="visitor-map-status" style="font-size: 0.85em; color: #666;">Loading visitor statistics…</p>
-<p style="font-size: 0.75em; color: #666;">Approximate locations · Page views, not unique visitors · No cookies or stored IP addresses</p>
-<script src="https://giscus.app/client.js"
-        data-repo="lzhzlw/lzhzlw.github.io"
-        data-repo-id="R_kgDOL0jrFg"
-        data-category="Q&A"
-        data-category-id="DIC_kwDOL0jrFs4CgRQp"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="noborder_light"
-        data-lang="en"
-        data-loading="lazy"
-        crossorigin="anonymousanonymous"
-        async>
-</script>
+<br>
+
+# 💬 Comments
+
+<div id="guestbook">
+  <style>
+    #guestbook {max-width:650px;margin-bottom:1.5rem;font-size:.9em}
+    #guestbook-reactions {display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.2rem}
+    #guestbook button {cursor:pointer;font:inherit}
+    #guestbook button:disabled {cursor:default;opacity:.65}
+    #guestbook .guestbook-reaction {background:#fff;color:#444;border:1px solid #d8dce0;border-radius:999px;padding:.35rem .75rem}
+    #guestbook .guestbook-reaction[aria-pressed="true"] {border-color:#6795c3;background:#edf5fc}
+    #guestbook form {margin:0 0 1rem}
+    #guestbook label {display:block;font-weight:600;margin:.6rem 0 .3rem}
+    #guestbook input, #guestbook textarea {box-sizing:border-box;width:100%;border:1px solid #d8dce0;border-radius:6px;background:#fff;color:#333;padding:.65rem;font:inherit}
+    #guestbook textarea {resize:vertical;min-height:90px}
+    #guestbook .guestbook-submit {border:0;border-radius:6px;background:#365f86;color:#fff;padding:.55rem 1rem;margin-top:.55rem}
+    #guestbook .guestbook-comment {padding:.8rem 0;border-top:1px solid #e3e5e7;overflow-wrap:anywhere}
+    #guestbook .guestbook-comment-header {display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+    #guestbook .guestbook-comment time,#guestbook .guestbook-muted {font-size:.85em;color:#777}
+    #guestbook .guestbook-comment p {margin:.4rem 0}
+  </style>
+  <div class="guestbook-muted">Leave a reaction — no sign-in required.</div>
+  <div id="guestbook-reactions" aria-label="Reactions"></div>
+  <form>
+    <label for="guestbook-name">Name</label>
+    <input id="guestbook-name" name="name" type="text" maxlength="80" placeholder="Your name" autocomplete="name" required>
+    <label for="guestbook-message">Comment</label>
+    <textarea id="guestbook-message" name="message" maxlength="1000" rows="3" placeholder="Leave a message..." required></textarea>
+    <div hidden aria-hidden="true"><label for="guestbook-website">Leave empty</label><input id="guestbook-website" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="guestbook-muted">Your name and message will be public after approval.</div>
+    <button type="submit" class="guestbook-submit" disabled>Post comment</button>
+    <div id="guestbook-feedback" role="status" aria-live="polite"></div>
+  </form>
+  <p id="guestbook-status" class="guestbook-muted" role="status">Loading comments and reactions…</p>
+  <div id="guestbook-list"></div>
+</div>
+<script defer src="/assets/js/guestbook.js"></script>
+
