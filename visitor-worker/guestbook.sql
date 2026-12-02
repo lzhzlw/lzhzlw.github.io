@@ -11,3 +11,8 @@ CREATE TABLE IF NOT EXISTS guestbook_reactions (
   emoji TEXT PRIMARY KEY,
   count INTEGER NOT NULL DEFAULT 0 CHECK(count >= 0)
 );
+CREATE TABLE IF NOT EXISTS guestbook_rate (
+  kind TEXT PRIMARY KEY,
+  minute INTEGER NOT NULL,
+  requests INTEGER NOT NULL
+);
