@@ -1,0 +1,53 @@
+name: Archive visitor statistics
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: visitor-sync
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch and validate cumulative aggregates
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, urllib.request
+          path = pathlib.Path("assets/data/visitors.json")
+          config = json.loads(pathlib.Path("assets/data/visitor-config.json").read_text())
+          url = config.get("worker_url", "").rstrip("/")
+          if not url:
+              print("Visitor Worker not configured; skipping.")
+              raise SystemExit(0)
+          if not re.fullmatch(r"https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev", url):
+              raise ValueError("Unexpected Worker URL")
+          with urllib.request.urlopen(url + "/stats", timeout=30) as response:
+              data = json.load(response)
+          old = json.loads(path.read_text())
+          assert data["version"] == 1
+          assert type(data["total"]) is int and data["total"] >= old["total"]
+          assert all(re.fullmatch(r"[A-Z]{2}", r["country"]) and type(r["views"]) is int and r["views"] >= 0 for r in data["countries"])
+          assert data["total"] == sum(r["views"] for r in data["countries"])
+          assert all(type(p["views"]) is int and p["views"] >= 3 and -180 <= p["lon"] <= 180 and -90 <= p["lat"] <= 90 for p in data["points"])
+          clean = {"version":1,"total":data["total"],
+                   "countries":[{"country":r["country"],"views":r["views"]} for r in sorted(data["countries"],key=lambda r:r["country"])],
+                   "points":[{"lon":p["lon"],"lat":p["lat"],"views":p["views"]} for p in sorted(data["points"],key=lambda p:(p["lon"],p["lat"]))]}
+          if clean != old:
+              path.write_text(json.dumps(clean, indent=2) + "\n")
+          PY
+      - name: Commit changed snapshot
+        run: |
+          git add assets/data/visitors.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Archive visitor statistics"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
