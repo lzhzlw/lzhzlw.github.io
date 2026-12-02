@@ -215,7 +215,7 @@ Outside of work, I like [strolling around](https://lzhzlw.github.io/running_page
   </style>
   <div class="guestbook-muted">Leave a reaction — no sign-in required.</div>
   <div id="guestbook-reactions" aria-label="Reactions"></div>
-  <form>
+  <form method="post">
     <label for="guestbook-name">Name</label>
     <input id="guestbook-name" name="name" type="text" maxlength="80" placeholder="Your name" autocomplete="name" required>
     <label for="guestbook-message">Comment</label>
