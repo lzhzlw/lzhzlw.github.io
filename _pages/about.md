@@ -223,5 +223,5 @@ Outside of work, I like [strolling around](https://lzhzlw.github.io/running_page
   <p id="guestbook-status" class="guestbook-muted" role="status">Loading comments…</p>
   <div id="guestbook-list"></div>
 </div>
-<script defer src="/assets/js/guestbook.js?v=2"></script>
+<script defer src="/assets/js/guestbook.js?v=3"></script>
 
