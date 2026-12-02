@@ -19,7 +19,7 @@
   function render(data) {
     list.replaceChildren();
     if (!data.comments.length) {
-      const p=document.createElement("p"); p.className="guestbook-muted"; p.textContent="No comments yet. Be the first to leave a message!"; list.appendChild(p);
+      const p=document.createElement("p"); p.className="guestbook-muted"; p.textContent="No messages yet. Feel free to leave a note."; list.appendChild(p);
     }
     for (const c of data.comments) {
       const article=document.createElement("article"); article.className="guestbook-comment";
@@ -36,9 +36,9 @@
     try {
       await api("/guestbook/comment",{name:form.elements.namedItem("name").value,message:form.elements.namedItem("message").value,website:form.elements.namedItem("website").value});
       form.reset();
-      feedback.textContent="Thank you! Your comment has been posted.";
+      feedback.textContent="Thank you! Your message has been posted.";
       try { render(await api("/guestbook")); }
-      catch (_) { feedback.textContent="Comment posted. Refresh the page to see it."; }
+      catch (_) { feedback.textContent="Message posted. Refresh the page to see it."; }
     } catch(e){feedback.textContent=e.message;}
     finally {submit.disabled=false;}
   });
@@ -53,6 +53,6 @@
       if (data.mode !== "direct") throw new Error("Worker upgrade required (expected mode: direct)");
       if (!Array.isArray(data.comments)) throw new Error("Invalid comments response");
       render(data);submit.disabled=false;
-    }catch(e){status.textContent="Comments temporarily unavailable: " + (e.message || "Connection failed") + ". Refresh to retry.";submit.disabled=true;console.error("Guestbook initialization failed:",e);}
+    }catch(e){status.textContent="Guestbook temporarily unavailable: " + (e.message || "Connection failed") + ". Refresh to retry.";submit.disabled=true;console.error("Guestbook initialization failed:",e);}
   })();
 })();
