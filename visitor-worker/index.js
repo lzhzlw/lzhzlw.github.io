@@ -1,4 +1,4 @@
-// Cloudflare Worker. Store aggregate page views only; never store IPs or identifiers.
+// Cloudflare Worker: aggregate page views and signed public comments; no raw IP storage.
 const ORIGIN = "https://lzhzlw.github.io";
 function json(value, status = 200) {
   return new Response(JSON.stringify(value), { status, headers: {
@@ -7,7 +7,6 @@ function json(value, status = 200) {
     "X-Content-Type-Options": "nosniff"
   }});
 }
-const REACTIONS = new Set(["👍","❤️","🎉","😊","👏","🌍"]);
 async function readGuestbookBody(request) {
   if (!request.body) throw new Error("Missing request body");
   const reader = request.body.getReader();
@@ -27,44 +26,26 @@ async function guestbook(request, db, path) {
     const {results: comments} = await db.prepare(
       "SELECT id,name,message,created_at FROM guestbook_comments WHERE approved=1 ORDER BY id DESC LIMIT 100"
     ).all();
-    const {results: reactions} = await db.prepare("SELECT emoji,count FROM guestbook_reactions").all();
-    return json({comments,reactions});
+    return json({mode:"direct",comments});
   }
-  const kind = path === "/guestbook/comment" ? "comment" : path === "/guestbook/reaction" ? "reaction" : "";
-  if (request.method !== "POST" || !kind) return json({error:"Not found"},404);
+  if (request.method !== "POST" || path !== "/guestbook/comment") return json({error:"Not found"},404);
   if (request.headers.get("Origin") !== ORIGIN) return json({error:"Forbidden"},403);
   if (/bot|crawler|spider|headless|preview/i.test(request.headers.get("User-Agent") || "")) return json({error:"Request blocked"},403);
   let data;
   try {data=await readGuestbookBody(request);} catch (_) {return json({error:"Invalid request"},400);}
   if (!data || typeof data !== "object") return json({error:"Invalid request"},400);
-  let name, message, emoji;
-  if (kind === "comment") {
-    name = typeof data.name === "string" ? data.name.trim() : "";
-    message = typeof data.message === "string" ? data.message.trim() : "";
-    if (data.website) return json({error:"Request blocked"},400);
-    if (!name || name.length > 80 || !message || message.length > 1000)
-      return json({error:"Please enter a name (1–80 characters) and a message (1–1000 characters)."},400);
-  } else {
-    emoji=data.emoji;
-    if (!REACTIONS.has(emoji)) return json({error:"Invalid reaction"},400);
-  }
+  const name = typeof data.name === "string" ? data.name.trim() : "";
+  const message = typeof data.message === "string" ? data.message.trim() : "";
+  if (data.website) return json({error:"Request blocked"},400);
+  if (!name || name.length > 80 || !message || message.length > 1000)
+    return json({error:"Please enter a name (1–80 characters) and a message (1–1000 characters)."},400);
   const minute=Math.floor(Date.now()/60000);
-  const limit=kind==="comment"?10:60;
   const result=await db.prepare(
     "INSERT INTO guestbook_rate(kind,minute,requests) VALUES (?1,?2,1) ON CONFLICT(kind) DO UPDATE SET minute=excluded.minute,requests=CASE WHEN guestbook_rate.minute=excluded.minute THEN guestbook_rate.requests+1 ELSE 1 END WHERE guestbook_rate.minute<>excluded.minute OR guestbook_rate.requests<?3"
-  ).bind(kind,minute,limit).run();
+  ).bind("comment",minute,5).run();
   if (!result.meta.changes) return json({error:"Too many requests. Please try again in a minute."},429);
-  if (kind === "comment") {
-    const result=await db.prepare(
-      "INSERT INTO guestbook_comments(name,message) SELECT ?1,?2 WHERE (SELECT COUNT(*) FROM guestbook_comments WHERE approved=0)<200"
-    ).bind(name,message).run();
-    if (!result.meta.changes) return json({error:"Comment queue is full. Please try again later."},503);
-    return json({ok:true,pending:true},201);
-  }
-  const resultRow=await db.prepare(
-    "INSERT INTO guestbook_reactions(emoji,count) VALUES (?1,1) ON CONFLICT(emoji) DO UPDATE SET count=count+1 RETURNING count"
-  ).bind(emoji).first();
-  return json({ok:true,count:resultRow.count});
+  await db.prepare("INSERT INTO guestbook_comments(name,message,approved) VALUES (?1,?2,1)").bind(name,message).run();
+  return json({ok:true},201);
 }
 
 export default {
