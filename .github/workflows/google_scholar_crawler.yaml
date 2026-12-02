@@ -2,12 +2,21 @@ name: Get Citation Data
 
 on: 
  page_build: 
+ workflow_dispatch:
  schedule:
   - cron:  '0 8 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: google-scholar-citations
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
     - uses: actions/checkout@v4
     - name: Install Reqs
