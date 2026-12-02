@@ -1,13 +1,15 @@
 ---
 permalink: /blog/
-title: "Notes&Codes"
+title: "Research Notes"
 excerpt: ""
 author_profile: true
 ---
 
-# Code, Note, and Blog
-## My personal CSDN blog
-<img src='./images/CSDN.png' style='width: 4.5em;'>  [Link🔗](https://blog.csdn.net/qq_32832803)
+# Research Notes
+
+## Technical Blog
+
+[Browse my CSDN articles (in Chinese)](https://blog.csdn.net/qq_32832803/article/list/1)
 
 <br>
 ## Flux Station
