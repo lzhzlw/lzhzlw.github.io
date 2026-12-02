@@ -30,16 +30,19 @@
   async function render() {
     const c = await config;
     let data = await loadJson(snapshot).catch(() => loadJson(localSnapshot));
+    let liveAvailable = false;
     // Use the last archived snapshot when the live endpoint is unavailable.
     if (c.worker_url && /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/?$/i.test(c.worker_url)) {
       try {
         const live = await loadJson(c.worker_url.replace(/\/$/, "") + "/stats");
-        if (live.version === 1 && live.total >= data.total) data = live;
+        if (live.version === 1 && Number.isInteger(live.total) && Array.isArray(live.countries) && Array.isArray(live.points) && live.total >= data.total) {
+          data = live; liveAvailable = true;
+        }
       } catch (_) {}
     }
     const countries = data.countries.filter(r => r.country !== "ZZ" && r.country !== "XX" && r.country !== "T1");
     status.textContent = c.worker_url ? data.total.toLocaleString() + " page views · " +
-      countries.length + " countries/regions" : "Visitor map awaiting activation.";
+      countries.length + " countries/regions" + (liveAvailable ? "" : " · archived data (live service unavailable)") : "Visitor map awaiting activation.";
     const [geo] = await Promise.all([loadJson(geoUrl), window.echarts ? Promise.resolve() : loadScript(chartScript)]);
     echarts.registerMap("visitor-world", geo);
     const chart = echarts.init(container);
