@@ -189,9 +189,9 @@ Outside of work, I like [strolling around](https://lzhzlw.github.io/running_page
 <br>
 
 # 🗺️ Visitor
-<div style="width: 500px; height: 250px; ">
-<script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=300&t=tt&d=inSaCZvxrf_sNRxKyiFD71CqYG4FBFO01HF_W3IEJoM'></script>
-</div>
+<div id="visitor-map" style="width: 100%; max-width: 650px; height: clamp(200px, 48vw, 320px);" role="img" aria-label="Approximate geographic distribution of page views"></div>
+<p id="visitor-map-status" style="font-size: 0.85em; color: #666;">Loading visitor statistics…</p>
+<p style="font-size: 0.75em; color: #666;">Approximate locations · Page views, not unique visitors · No cookies or stored IP addresses</p>
 <script src="https://giscus.app/client.js"
         data-repo="lzhzlw/lzhzlw.github.io"
         data-repo-id="R_kgDOL0jrFg"
