@@ -14,38 +14,39 @@ The homepage uses ECharts and a Cloudflare Worker with D1. This is anonymous app
 
 The database is cumulative. Do not recreate/reset it without preserving and restoring its contents. Public snapshots omit low-frequency geographic cells and cannot restore every original database row. The old ClustrMaps counts are not available for migration. See Cloudflare's [D1 setup guide](https://developers.cloudflare.com/d1/get-started/) and [Worker geolocation example](https://developers.cloudflare.com/workers/examples/geolocation-hello-world/).
 
-## Upgrade: guestbook comments and reactions
+## Upgrade: public guestbook
 
 For an existing visitor-map deployment, **do not delete or recreate the D1 database**.
 
-1. In the existing D1 database SQL console, run all statements in [guestbook.sql](guestbook.sql). These create new tables and do not modify visits. The migration is safe to repeat.
-2. In the existing visitor-map Worker editor, replace the complete Worker code with the updated [index.js](index.js) and deploy. Keep the existing VISITORS binding.
-3. Verify https://visitor-map.lzhzlw.workers.dev/guestbook returns {"comments":[],"reactions":[]} initially, and /stats still returns the cumulative visitor data.
-4. Refresh the homepage, post a signed comment and react anonymously.
+1. If you have not already run the guestbook migration, run [guestbook.sql](guestbook.sql) in the existing D1 SQL console. The migration is safe to repeat and leaves visits unchanged. If previously installed, no schema change is necessary.
+2. Replace the existing visitor-map Worker's entire code with [index.js](index.js) and deploy. Keep the VISITORS binding.
+3. Verify https://visitor-map.lzhzlw.workers.dev/guestbook returns {"mode":"direct","comments":[]} for an empty guestbook, and /stats still returns visitor data.
+4. Refresh the homepage and post a signed comment. It should appear immediately.
 
-### Moderation
+### Administer comments
 
-Comments require a self-declared display name (not identity verification), contain at most 1000 characters, and remain private until approved. The public API displays the latest 100 approved comments. Reactions require no name, are counted immediately and are limited to one of each emoji per browser via local storage (not a verified unique-person limit). Global rate limits, a honeypot, bounded bodies and a pending queue cap provide basic abuse protection; public endpoints can still be targeted. No IP or user identity is stored by this application. Comments/reactions stay in D1 and are **not** included in the public visitor JSON archive.
+New comments require a self-declared display name and 1–1000 characters of plain text. No registration, identity verification, or advance approval. The public API displays the latest 100 published comments. Old pending comments (if any) remain private until explicitly published or deleted. The previous reaction table, if created, is left intact but unused; reaction API and UI are disabled.
 
-In D1 SQL console, list pending comments:
+Spam protections are best-effort: a global limit of five submissions per minute, a hidden honeypot field, body limits, and text-only display. No raw IPs are stored by the application. Comments can contain voluntarily entered personal information; do not post sensitive details. Data stays in D1, not the public GitHub visitor archive. Unauthenticated posting may still attract spam.
+
+Manage comments from Cloudflare's authenticated D1 console, not the public website. List comments (including older pending entries):
 
 ```sql
-SELECT id, name, message, created_at
+SELECT id, name, message, created_at, approved
 FROM guestbook_comments
-WHERE approved = 0
 ORDER BY id DESC;
 ```
 
-Approve a comment (replace 123 with its ID):
-
-```sql
-UPDATE guestbook_comments SET approved = 1 WHERE id = 123;
-```
-
-Delete spam or unwanted comments (replace 123 with its ID):
+Delete a comment (replace 123 with the actual ID):
 
 ```sql
 DELETE FROM guestbook_comments WHERE id = 123;
 ```
 
-Old Giscus discussions are not deleted or automatically imported.
+Alternatively, hide a published comment while retaining the row:
+
+```sql
+UPDATE guestbook_comments SET approved = 0 WHERE id = 123;
+```
+
+No public deletion route is exposed. Old Giscus discussions are not deleted or imported.

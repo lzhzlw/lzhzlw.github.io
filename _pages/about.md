@@ -198,11 +198,8 @@ Outside of work, I like [strolling around](https://lzhzlw.github.io/running_page
 <div id="guestbook">
   <style>
     #guestbook {max-width:650px;margin-bottom:1.5rem;font-size:.9em}
-    #guestbook-reactions {display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.2rem}
     #guestbook button {cursor:pointer;font:inherit}
     #guestbook button:disabled {cursor:default;opacity:.65}
-    #guestbook .guestbook-reaction {background:#fff;color:#444;border:1px solid #d8dce0;border-radius:999px;padding:.35rem .75rem}
-    #guestbook .guestbook-reaction[aria-pressed="true"] {border-color:#6795c3;background:#edf5fc}
     #guestbook form {margin:0 0 1rem}
     #guestbook label {display:block;font-weight:600;margin:.6rem 0 .3rem}
     #guestbook input, #guestbook textarea {box-sizing:border-box;width:100%;border:1px solid #d8dce0;border-radius:6px;background:#fff;color:#333;padding:.65rem;font:inherit}
@@ -213,20 +210,18 @@ Outside of work, I like [strolling around](https://lzhzlw.github.io/running_page
     #guestbook .guestbook-comment time,#guestbook .guestbook-muted {font-size:.85em;color:#777}
     #guestbook .guestbook-comment p {margin:.4rem 0}
   </style>
-  <div class="guestbook-muted">Leave a reaction — no sign-in required.</div>
-  <div id="guestbook-reactions" aria-label="Reactions"></div>
   <form method="post">
     <label for="guestbook-name">Name</label>
     <input id="guestbook-name" name="name" type="text" maxlength="80" placeholder="Your name" autocomplete="name" required>
     <label for="guestbook-message">Comment</label>
     <textarea id="guestbook-message" name="message" maxlength="1000" rows="3" placeholder="Leave a message..." required></textarea>
     <div hidden aria-hidden="true"><label for="guestbook-website">Leave empty</label><input id="guestbook-website" name="website" tabindex="-1" autocomplete="off"></div>
-    <div class="guestbook-muted">Your name and message will be public after approval.</div>
+    <div class="guestbook-muted">Your name and comment will be visible publicly.</div>
     <button type="submit" class="guestbook-submit" disabled>Post comment</button>
     <div id="guestbook-feedback" role="status" aria-live="polite"></div>
   </form>
-  <p id="guestbook-status" class="guestbook-muted" role="status">Loading comments and reactions…</p>
+  <p id="guestbook-status" class="guestbook-muted" role="status">Loading comments…</p>
   <div id="guestbook-list"></div>
 </div>
-<script defer src="/assets/js/guestbook.js"></script>
+<script defer src="/assets/js/guestbook.js?v=2"></script>
 
